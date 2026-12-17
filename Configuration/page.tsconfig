@@ -1,0 +1,19 @@
+# Text types. The keyword at the beginning of an e-mail subject ("Blog: ...") picks the type.
+# Own types: same structure in the page TSconfig of your site; delete one with "blog >".
+tx_redaktionshelfer.types {
+    blog {
+        label = Blogartikel
+        keywords = blog, artikel
+        prompt = Schreibe einen Blogartikel mit 200 bis 300 Wörtern. Beginne mit einer Überschrift (Markdown: # …), danach 3 bis 4 Absätze mit kurzen Zwischenüberschriften (## …). Stil: freundlich, sachlich, gut lesbar, Anrede „Sie“.
+    }
+    news {
+        label = Meldung
+        keywords = news, meldung
+        prompt = Schreibe eine kurze Meldung mit 80 bis 120 Wörtern. Beginne mit einer Überschrift (Markdown: # …). Das Wichtigste steht im ersten Satz. Stil: sachlich, ohne Werbesprache.
+    }
+    seite {
+        label = Seitentext
+        keywords = seite, text
+        prompt = Schreibe einen Text für eine Webseite mit 120 bis 200 Wörtern. Beginne mit einer Überschrift (Markdown: # …). Stil: klar, konkret, Anrede „Sie“.
+    }
+}

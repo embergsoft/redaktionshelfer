@@ -1,0 +1,4 @@
+/build-zip.sh export-ignore
+/.gitattributes export-ignore
+*.wasm binary
+*.onnx binary

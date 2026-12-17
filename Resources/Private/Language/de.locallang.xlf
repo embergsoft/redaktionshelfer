@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf" product-name="redaktionshelfer">
+        <header/>
+        <body>
+            <trans-unit id="button"><source>Redaktionshelfer</source><target>Redaktionshelfer</target></trans-unit>
+            <trans-unit id="permission.header"><source>Redaktionshelfer</source><target>Redaktionshelfer</target></trans-unit>
+            <trans-unit id="permission.use"><source>Use the button in the editor</source><target>Knopf im Editor benutzen</target></trans-unit>
+            <trans-unit id="permission.use.description"><source>Write texts, create and save pictures</source><target>Texte schreiben, Bilder erzeugen und speichern</target></trans-unit>
+            <trans-unit id="permission.mail"><source>Read e-mails</source><target>E-Mails lesen</target></trans-unit>
+            <trans-unit id="permission.mail.description"><source>Shows mails of the allowed senders of the configured mailbox</source><target>Zeigt E-Mails der erlaubten Absender aus dem eingestellten Postfach</target></trans-unit>
+            <trans-unit id="load"><source>Load model now</source><target>Modell jetzt laden</target></trans-unit>
+            <trans-unit id="source"><source>1. Source</source><target>1. Grundlage</target></trans-unit>
+            <trans-unit id="tab.prompt"><source>Write a prompt</source><target>Prompt schreiben</target></trans-unit>
+            <trans-unit id="tab.mail"><source>From e-mail</source><target>Aus E-Mail</target></trans-unit>
+            <trans-unit id="prompt"><source>What should be written?</source><target>Was soll geschrieben werden?</target></trans-unit>
+            <trans-unit id="prompt.placeholder"><source>Topic, all important facts, length and style</source><target>Thema, alle wichtigen Fakten, Länge und Stil</target></trans-unit>
+            <trans-unit id="prompt.hint"><source>The model knows nothing about your topic. Name all facts that should appear.</source><target>Das Modell weiß nichts über Ihr Thema. Nennen Sie alle Fakten, die vorkommen sollen.</target></trans-unit>
+            <trans-unit id="write"><source>Write text</source><target>Text schreiben</target></trans-unit>
+            <trans-unit id="mail"><source>E-mail</source><target>E-Mail</target></trans-unit>
+            <trans-unit id="mail.text"><source>Text of the e-mail</source><target>Text der E-Mail</target></trans-unit>
+            <trans-unit id="mail.missing"><source>No mailbox is configured (Settings &gt; Extension Configuration &gt; redaktionshelfer).</source><target>Es ist kein Postfach eingerichtet (Einstellungen &gt; Extension Configuration &gt; redaktionshelfer).</target></trans-unit>
+            <trans-unit id="mail.denied"><source>You have no permission to read e-mails.</source><target>Sie haben keine Berechtigung, E-Mails zu lesen.</target></trans-unit>
+            <trans-unit id="type"><source>Type of text (from the subject)</source><target>Textart (aus dem Betreff)</target></trans-unit>
+            <trans-unit id="facts.run"><source>Extract facts</source><target>Fakten herausschreiben</target></trans-unit>
+            <trans-unit id="facts"><source>Facts</source><target>Fakten</target></trans-unit>
+            <trans-unit id="facts.hint"><source>Please check and correct: the model sometimes misunderstands sentences. Text and picture only use these facts.</source><target>Bitte prüfen und korrigieren: Das Modell versteht Sätze manchmal falsch. Text und Bild benutzen nur diese Fakten.</target></trans-unit>
+            <trans-unit id="result"><source>2. Text</source><target>2. Text</target></trans-unit>
+            <trans-unit id="title"><source>Topic / heading of the picture</source><target>Thema / Überschrift des Bildes</target></trans-unit>
+            <trans-unit id="text"><source>Text</source><target>Text</target></trans-unit>
+            <trans-unit id="text.hint"><source>Please read before inserting. # is a heading, ## a subheading.</source><target>Bitte vor dem Übernehmen lesen. # ist eine Überschrift, ## eine Zwischenüberschrift.</target></trans-unit>
+            <trans-unit id="insert"><source>Insert into the editor</source><target>In den Editor übernehmen</target></trans-unit>
+            <trans-unit id="stop"><source>Stop</source><target>Stopp</target></trans-unit>
+            <trans-unit id="picture"><source>3. Picture (optional)</source><target>3. Bild (optional)</target></trans-unit>
+            <trans-unit id="kind.infographic"><source>Infographic from checked facts (recommended)</source><target>Infografik aus geprüften Fakten (empfohlen)</target></trans-unit>
+            <trans-unit id="kind.infographic.text"><source>Drawn from the facts you have checked, not painted by an AI. Numbers that are not in the facts are refused. Sharp text, your colour.</source><target>Wird aus den von Ihnen geprüften Fakten gezeichnet, nicht von einer KI gemalt. Zahlen, die nicht in den Fakten stehen, werden abgelehnt. Gut lesbare Schrift, Ihre Farbe.</target></trans-unit>
+            <trans-unit id="kind.photo"><source>Photo from the e-mail</source><target>Foto aus der E-Mail</target></trans-unit>
+            <trans-unit id="kind.photo.text"><source>The real photo from the attachment, the most credible choice. Please check: may you use it? Are people or number plates visible? Location and camera data are removed.</source><target>Das echte Foto aus dem Anhang, die glaubwürdigste Wahl. Bitte prüfen: Dürfen Sie es verwenden? Sind Personen oder Kennzeichen zu sehen? Orts- und Kameradaten werden entfernt.</target></trans-unit>
+            <trans-unit id="kind.ai"><source>AI picture (diffusion model) – with care</source><target>KI-Bild (Diffusionsmodell) – mit Vorsicht</target></trans-unit>
+            <trans-unit id="kind.ai.text"><source>The model invents the picture and can be badly wrong: false buildings, places and rooms, errors in hands and faces, unreadable writing. It never shows the real place. Only as a general illustration, not for accommodation, people or events, and label it as an AI picture. Needs a graphics card and a further download of about 0.9 GB.</source><target>Das Modell erfindet das Bild und kann sich stark irren: falsche Gebäude, Orte und Einrichtungen, Fehler bei Händen und Gesichtern, unlesbare Schrift. Es zeigt nie den echten Ort. Nur als allgemeine Illustration verwenden, nicht für Unterkünfte, Personen oder Ereignisse, und als KI-Bild kennzeichnen. Braucht eine Grafikkarte und einen zusätzlichen Download von etwa 0,9 GB.</target></trans-unit>
+            <trans-unit id="format"><source>Format</source><target>Format</target></trans-unit>
+            <trans-unit id="items.run"><source>Choose items from the facts</source><target>Angaben aus den Fakten wählen</target></trans-unit>
+            <trans-unit id="items"><source>Items: symbol | value | description (first line = most important)</source><target>Angaben: Symbol | Wert | Beschreibung (erste Zeile = wichtigste)</target></trans-unit>
+            <trans-unit id="ai.prompt"><source>Description of the picture (English)</source><target>Bildbeschreibung (Englisch)</target></trans-unit>
+            <trans-unit id="ai.prompt.run"><source>Suggest a description</source><target>Beschreibung vorschlagen</target></trans-unit>
+            <trans-unit id="ai.run"><source>Create AI picture</source><target>KI-Bild erzeugen</target></trans-unit>
+            <trans-unit id="alt"><source>Alternative text (what does the picture show?)</source><target>Alternativtext (Was zeigt das Bild?)</target></trans-unit>
+            <trans-unit id="save"><source>Save in the file list</source><target>In der Dateiliste speichern</target></trans-unit>
+            <trans-unit id="js.gpu"><source>Graphics card is used ({name}).</source><target>Grafikkarte wird verwendet ({name}).</target></trans-unit>
+            <trans-unit id="js.cpu"><source>No graphics card: {reason}. The processor (CPU) is used. This takes very long, several minutes even for a short text.</source><target>Keine Grafikkarte: {reason}. Es wird der Prozessor (CPU) verwendet. Das dauert sehr lange, auch bei kurzen Texten viele Minuten.</target></trans-unit>
+            <trans-unit id="js.reason.noWebGpu"><source>the browser does not support WebGPU</source><target>der Browser unterstützt WebGPU nicht</target></trans-unit>
+            <trans-unit id="js.reason.noAdapter"><source>no suitable graphics card found</source><target>keine geeignete Grafikkarte gefunden</target></trans-unit>
+            <trans-unit id="js.reason.gpuError"><source>the graphics card reported an error (e.g. too little memory)</source><target>die Grafikkarte hat einen Fehler gemeldet (z. B. zu wenig Speicher)</target></trans-unit>
+            <trans-unit id="js.firstLoad"><source>The AI model has to be loaded into this browser once ({total} GB, from your own TYPO3 server). Your texts never leave this computer for an AI service.</source><target>Das KI-Modell muss einmal in diesen Browser geladen werden ({total} GB, von Ihrem eigenen TYPO3-Server). Ihre Texte gehen an keinen KI-Dienst.</target></trans-unit>
+            <trans-unit id="js.loading"><source>Loading model: {loaded} of {total} GB. You can close the window, the download goes on next time.</source><target>Modell wird geladen: {loaded} von {total} GB. Sie können das Fenster schließen, der Download geht beim nächsten Mal weiter.</target></trans-unit>
+            <trans-unit id="js.starting"><source>Starting the model …</source><target>Modell wird gestartet …</target></trans-unit>
+            <trans-unit id="js.ready"><source>Ready.</source><target>Bereit.</target></trans-unit>
+            <trans-unit id="js.writing"><source>The model is writing …</source><target>Das Modell schreibt …</target></trans-unit>
+            <trans-unit id="js.done"><source>Finished after {seconds} s. Please check.</source><target>Fertig nach {seconds} s. Bitte prüfen.</target></trans-unit>
+            <trans-unit id="js.error"><source>Error: {message}</source><target>Fehler: {message}</target></trans-unit>
+            <trans-unit id="js.otherWindow"><source>The model is being loaded in another window.</source><target>Das Modell wird gerade in einem anderen Fenster geladen.</target></trans-unit>
+            <trans-unit id="js.noModel"><source>The AI model is not on the server yet. An administrator has to run: typo3 redaktionshelfer:model:install</source><target>Das KI-Modell liegt noch nicht auf dem Server. Ein Administrator muss ausführen: typo3 redaktionshelfer:model:install</target></trans-unit>
+            <trans-unit id="js.noHttps"><source>The backend has to be opened with HTTPS in a current browser.</source><target>Das Backend muss mit HTTPS in einem aktuellen Browser geöffnet werden.</target></trans-unit>
+            <trans-unit id="js.mailsLoading"><source>Reading mailbox …</source><target>Postfach wird gelesen …</target></trans-unit>
+            <trans-unit id="js.mailError"><source>Mailbox cannot be read</source><target>Postfach kann nicht gelesen werden</target></trans-unit>
+            <trans-unit id="js.noSenders"><source>No allowed senders configured</source><target>Keine erlaubten Absender eingestellt</target></trans-unit>
+            <trans-unit id="js.noMails"><source>No e-mails of allowed senders</source><target>Keine E-Mails von erlaubten Absendern</target></trans-unit>
+            <trans-unit id="js.pickMail"><source>Please choose an e-mail</source><target>Bitte E-Mail wählen</target></trans-unit>
+            <trans-unit id="js.unknownType"><source>Unknown type – please choose</source><target>Textart unbekannt – bitte wählen</target></trans-unit>
+            <trans-unit id="js.pickType"><source>Please choose the type of text first.</source><target>Bitte zuerst die Textart wählen.</target></trans-unit>
+            <trans-unit id="js.pickFacts"><source>Facts or a text are needed first.</source><target>Es fehlen noch Fakten oder ein Text.</target></trans-unit>
+            <trans-unit id="js.refused"><source>Refused, number is not in the facts: {lines}</source><target>Abgelehnt, Zahl steht nicht in den Fakten: {lines}</target></trans-unit>
+            <trans-unit id="js.template.karten"><source>Cards: several equally important items</source><target>Karten: mehrere gleich wichtige Angaben</target></trans-unit>
+            <trans-unit id="js.template.seite"><source>Colour area: news and dates</source><target>Farbfläche: Meldungen und Termine</target></trans-unit>
+            <trans-unit id="js.template.zahl"><source>Big number: the first item is the message</source><target>Große Zahl: die erste Angabe ist die Botschaft</target></trans-unit>
+            <trans-unit id="js.format.social"><source>Social media 1200 × 630</source><target>Social Media 1200 × 630</target></trans-unit>
+            <trans-unit id="js.format.banner"><source>Banner 1600 × 600</source><target>Banner 1600 × 600</target></trans-unit>
+            <trans-unit id="js.format.quadrat"><source>Square 1080 × 1080</source><target>Quadrat 1080 × 1080</target></trans-unit>
+            <trans-unit id="js.noPhotos"><source>This e-mail contains no photos.</source><target>Diese E-Mail enthält keine Fotos.</target></trans-unit>
+            <trans-unit id="js.photosLoading"><source>Reading photos …</source><target>Fotos werden gelesen …</target></trans-unit>
+            <trans-unit id="js.noPictureModel"><source>The picture model is not on the server yet: typo3 redaktionshelfer:model:install picture</source><target>Das Bildmodell liegt noch nicht auf dem Server: typo3 redaktionshelfer:model:install picture</target></trans-unit>
+            <trans-unit id="js.noPictureGpu"><source>No suitable graphics card for AI pictures (WebGPU with shader-f16). Please use the infographic.</source><target>Keine passende Grafikkarte für KI-Bilder (WebGPU mit shader-f16). Bitte Infografik verwenden.</target></trans-unit>
+            <trans-unit id="js.pickAiPrompt"><source>Please describe the picture first.</source><target>Bitte zuerst das Bild beschreiben.</target></trans-unit>
+            <trans-unit id="js.drawing"><source>The AI picture is being created …</source><target>KI-Bild wird erzeugt …</target></trans-unit>
+            <trans-unit id="js.aiDone"><source>AI picture finished. Please check it critically.</source><target>KI-Bild fertig. Bitte kritisch prüfen.</target></trans-unit>
+            <trans-unit id="js.aiCaption"><source>AI generated, shows no real place</source><target>KI-generiert, zeigt keinen echten Ort</target></trans-unit>
+            <trans-unit id="js.pickAlt"><source>Please write an alternative text.</source><target>Bitte einen Alternativtext schreiben.</target></trans-unit>
+            <trans-unit id="js.saved"><source>Saved: {file}. You can now choose it in a media field.</source><target>Gespeichert: {file}. Sie können es jetzt in einem Medienfeld auswählen.</target></trans-unit>
+        </body>
+    </file>
+</xliff>

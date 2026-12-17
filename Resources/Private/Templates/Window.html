@@ -1,0 +1,85 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+<f:section name="Content">
+<f:variable name="l" value="LLL:EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf:" />
+<div id="rh" class="rh" data-config="{config}">
+    <div class="callout callout-info" id="rh-device" hidden></div>
+    <div class="callout callout-notice" id="rh-state" role="status"></div>
+    <p id="rh-load-row" hidden><button type="button" class="btn btn-primary" id="rh-load"><f:translate key="{l}load" /></button></p>
+
+    <div class="rh-cols">
+        <section>
+            <h2><f:translate key="{l}source" /></h2>
+            <div class="rh-tabs" role="tablist">
+                <button type="button" role="tab" class="btn btn-default active" aria-selected="true" aria-controls="rh-prompt-tab" data-tab="prompt"><f:translate key="{l}tab.prompt" /></button>
+                <button type="button" role="tab" class="btn btn-default" aria-selected="false" aria-controls="rh-mail-tab" data-tab="mail"><f:translate key="{l}tab.mail" /></button>
+            </div>
+            <div id="rh-prompt-tab" role="tabpanel">
+                <label class="form-label" for="rh-prompt"><f:translate key="{l}prompt" /></label>
+                <textarea class="form-control" id="rh-prompt" rows="12" placeholder="{f:translate(key: '{l}prompt.placeholder')}"></textarea>
+                <p class="form-text"><f:translate key="{l}prompt.hint" /></p>
+                <button type="button" class="btn btn-primary" id="rh-write-prompt" disabled><f:translate key="{l}write" /></button>
+            </div>
+            <div id="rh-mail-tab" role="tabpanel" hidden>
+                <f:if condition="{mail}">
+                    <f:then>
+                        <label class="form-label" for="rh-mail"><f:translate key="{l}mail" /></label>
+                        <select class="form-select" id="rh-mail"></select>
+                        <label class="form-label" for="rh-type"><f:translate key="{l}type" /></label>
+                        <select class="form-select" id="rh-type"></select>
+                        <label class="form-label" for="rh-body"><f:translate key="{l}mail.text" /></label>
+                        <textarea class="form-control" id="rh-body" rows="10"></textarea>
+                        <button type="button" class="btn btn-primary" id="rh-facts-run" disabled><f:translate key="{l}facts.run" /></button>
+                        <label class="form-label" for="rh-facts"><f:translate key="{l}facts" /></label>
+                        <textarea class="form-control" id="rh-facts" rows="10"></textarea>
+                        <p class="form-text"><f:translate key="{l}facts.hint" /></p>
+                        <button type="button" class="btn btn-primary" id="rh-write-mail" disabled><f:translate key="{l}write" /></button>
+                    </f:then>
+                    <f:else><p class="callout callout-info"><f:translate key="{l}{f:if(condition: mailConfigured, then: 'mail.denied', else: 'mail.missing')}" /></p></f:else>
+                </f:if>
+            </div>
+        </section>
+        <section>
+            <h2><f:translate key="{l}result" /></h2>
+            <label class="form-label" for="rh-title"><f:translate key="{l}title" /></label>
+            <input class="form-control" id="rh-title">
+            <label class="form-label" for="rh-text"><f:translate key="{l}text" /></label>
+            <textarea class="form-control" id="rh-text" rows="20"></textarea>
+            <p class="form-text"><f:translate key="{l}text.hint" /></p>
+            <button type="button" class="btn btn-success" id="rh-insert" disabled><f:translate key="{l}insert" /></button>
+            <button type="button" class="btn btn-default" id="rh-stop" disabled><f:translate key="{l}stop" /></button>
+        </section>
+    </div>
+
+    <h2><f:translate key="{l}picture" /></h2>
+    <div class="rh-kinds" id="rh-kinds">
+        <label><input type="radio" name="rh-kind" value="infographic" checked><span><b><f:translate key="{l}kind.infographic" /></b><f:translate key="{l}kind.infographic.text" /></span></label>
+        <f:if condition="{mail}"><label><input type="radio" name="rh-kind" value="photo"><span><b><f:translate key="{l}kind.photo" /></b><f:translate key="{l}kind.photo.text" /></span></label></f:if>
+        <f:if condition="{aiPictures}"><label class="rh-warn"><input type="radio" name="rh-kind" value="ai"><span><b><f:translate key="{l}kind.ai" /></b><f:translate key="{l}kind.ai.text" /></span></label></f:if>
+    </div>
+    <div data-kind="infographic">
+        <div class="rh-row">
+            <div><label class="form-label" for="rh-format"><f:translate key="{l}format" /></label><select class="form-select" id="rh-format"></select></div>
+            <button type="button" class="btn btn-primary" id="rh-items-run" disabled><f:translate key="{l}items.run" /></button>
+        </div>
+        <label class="form-label" for="rh-items"><f:translate key="{l}items" /></label>
+        <textarea class="form-control" id="rh-items" rows="4"></textarea>
+        <p class="text-danger" id="rh-refused"></p>
+    </div>
+    <div data-kind="ai" hidden>
+        <label class="form-label" for="rh-ai-prompt"><f:translate key="{l}ai.prompt" /></label>
+        <textarea class="form-control" id="rh-ai-prompt" rows="2"></textarea>
+        <button type="button" class="btn btn-default" id="rh-ai-prompt-run" disabled><f:translate key="{l}ai.prompt.run" /></button>
+        <button type="button" class="btn btn-primary" id="rh-ai-run"><f:translate key="{l}ai.run" /></button>
+    </div>
+    <div class="rh-pictures" id="rh-pictures" aria-live="polite"></div>
+    <div id="rh-save" hidden>
+        <label class="form-label" for="rh-alt"><f:translate key="{l}alt" /></label>
+        <input class="form-control" id="rh-alt" maxlength="1000">
+        <button type="button" class="btn btn-success" id="rh-save-run"><f:translate key="{l}save" /></button>
+        <p id="rh-saved" role="status"></p>
+    </div>
+    <footer class="rh-footer">Hergestellt im Sauerland · EMBERGSOFT</footer>
+</div>
+</f:section>
+</html>

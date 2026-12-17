@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf" product-name="redaktionshelfer">
+        <header/>
+        <body>
+            <trans-unit id="button"><source>Redaktionshelfer</source></trans-unit>
+            <trans-unit id="permission.header"><source>Redaktionshelfer</source></trans-unit>
+            <trans-unit id="permission.use"><source>Use the button in the editor</source></trans-unit>
+            <trans-unit id="permission.use.description"><source>Write texts, create and save pictures</source></trans-unit>
+            <trans-unit id="permission.mail"><source>Read e-mails</source></trans-unit>
+            <trans-unit id="permission.mail.description"><source>Shows mails of the allowed senders of the configured mailbox</source></trans-unit>
+            <trans-unit id="load"><source>Load model now</source></trans-unit>
+            <trans-unit id="source"><source>1. Source</source></trans-unit>
+            <trans-unit id="tab.prompt"><source>Write a prompt</source></trans-unit>
+            <trans-unit id="tab.mail"><source>From e-mail</source></trans-unit>
+            <trans-unit id="prompt"><source>What should be written?</source></trans-unit>
+            <trans-unit id="prompt.placeholder"><source>Topic, all important facts, length and style</source></trans-unit>
+            <trans-unit id="prompt.hint"><source>The model knows nothing about your topic. Name all facts that should appear.</source></trans-unit>
+            <trans-unit id="write"><source>Write text</source></trans-unit>
+            <trans-unit id="mail"><source>E-mail</source></trans-unit>
+            <trans-unit id="mail.text"><source>Text of the e-mail</source></trans-unit>
+            <trans-unit id="mail.missing"><source>No mailbox is configured (Settings &gt; Extension Configuration &gt; redaktionshelfer).</source></trans-unit>
+            <trans-unit id="mail.denied"><source>You have no permission to read e-mails.</source></trans-unit>
+            <trans-unit id="type"><source>Type of text (from the subject)</source></trans-unit>
+            <trans-unit id="facts.run"><source>Extract facts</source></trans-unit>
+            <trans-unit id="facts"><source>Facts</source></trans-unit>
+            <trans-unit id="facts.hint"><source>Please check and correct: the model sometimes misunderstands sentences. Text and picture only use these facts.</source></trans-unit>
+            <trans-unit id="result"><source>2. Text</source></trans-unit>
+            <trans-unit id="title"><source>Topic / heading of the picture</source></trans-unit>
+            <trans-unit id="text"><source>Text</source></trans-unit>
+            <trans-unit id="text.hint"><source>Please read before inserting. # is a heading, ## a subheading.</source></trans-unit>
+            <trans-unit id="insert"><source>Insert into the editor</source></trans-unit>
+            <trans-unit id="stop"><source>Stop</source></trans-unit>
+            <trans-unit id="picture"><source>3. Picture (optional)</source></trans-unit>
+            <trans-unit id="kind.infographic"><source>Infographic from checked facts (recommended)</source></trans-unit>
+            <trans-unit id="kind.infographic.text"><source>Drawn from the facts you have checked, not painted by an AI. Numbers that are not in the facts are refused. Sharp text, your colour.</source></trans-unit>
+            <trans-unit id="kind.photo"><source>Photo from the e-mail</source></trans-unit>
+            <trans-unit id="kind.photo.text"><source>The real photo from the attachment, the most credible choice. Please check: may you use it? Are people or number plates visible? Location and camera data are removed.</source></trans-unit>
+            <trans-unit id="kind.ai"><source>AI picture (diffusion model) – with care</source></trans-unit>
+            <trans-unit id="kind.ai.text"><source>The model invents the picture and can be badly wrong: false buildings, places and rooms, errors in hands and faces, unreadable writing. It never shows the real place. Only as a general illustration, not for accommodation, people or events, and label it as an AI picture. Needs a graphics card and a further download of about 0.9 GB.</source></trans-unit>
+            <trans-unit id="format"><source>Format</source></trans-unit>
+            <trans-unit id="items.run"><source>Choose items from the facts</source></trans-unit>
+            <trans-unit id="items"><source>Items: symbol | value | description (first line = most important)</source></trans-unit>
+            <trans-unit id="ai.prompt"><source>Description of the picture (English)</source></trans-unit>
+            <trans-unit id="ai.prompt.run"><source>Suggest a description</source></trans-unit>
+            <trans-unit id="ai.run"><source>Create AI picture</source></trans-unit>
+            <trans-unit id="alt"><source>Alternative text (what does the picture show?)</source></trans-unit>
+            <trans-unit id="save"><source>Save in the file list</source></trans-unit>
+            <trans-unit id="js.gpu"><source>Graphics card is used ({name}).</source></trans-unit>
+            <trans-unit id="js.cpu"><source>No graphics card: {reason}. The processor (CPU) is used. This takes very long, several minutes even for a short text.</source></trans-unit>
+            <trans-unit id="js.reason.noWebGpu"><source>the browser does not support WebGPU</source></trans-unit>
+            <trans-unit id="js.reason.noAdapter"><source>no suitable graphics card found</source></trans-unit>
+            <trans-unit id="js.reason.gpuError"><source>the graphics card reported an error (e.g. too little memory)</source></trans-unit>
+            <trans-unit id="js.firstLoad"><source>The AI model has to be loaded into this browser once ({total} GB, from your own TYPO3 server). Your texts never leave this computer for an AI service.</source></trans-unit>
+            <trans-unit id="js.loading"><source>Loading model: {loaded} of {total} GB. You can close the window, the download goes on next time.</source></trans-unit>
+            <trans-unit id="js.starting"><source>Starting the model …</source></trans-unit>
+            <trans-unit id="js.ready"><source>Ready.</source></trans-unit>
+            <trans-unit id="js.writing"><source>The model is writing …</source></trans-unit>
+            <trans-unit id="js.done"><source>Finished after {seconds} s. Please check.</source></trans-unit>
+            <trans-unit id="js.error"><source>Error: {message}</source></trans-unit>
+            <trans-unit id="js.otherWindow"><source>The model is being loaded in another window.</source></trans-unit>
+            <trans-unit id="js.noModel"><source>The AI model is not on the server yet. An administrator has to run: typo3 redaktionshelfer:model:install</source></trans-unit>
+            <trans-unit id="js.noHttps"><source>The backend has to be opened with HTTPS in a current browser.</source></trans-unit>
+            <trans-unit id="js.mailsLoading"><source>Reading mailbox …</source></trans-unit>
+            <trans-unit id="js.mailError"><source>Mailbox cannot be read</source></trans-unit>
+            <trans-unit id="js.noSenders"><source>No allowed senders configured</source></trans-unit>
+            <trans-unit id="js.noMails"><source>No e-mails of allowed senders</source></trans-unit>
+            <trans-unit id="js.pickMail"><source>Please choose an e-mail</source></trans-unit>
+            <trans-unit id="js.unknownType"><source>Unknown type – please choose</source></trans-unit>
+            <trans-unit id="js.pickType"><source>Please choose the type of text first.</source></trans-unit>
+            <trans-unit id="js.pickFacts"><source>Facts or a text are needed first.</source></trans-unit>
+            <trans-unit id="js.refused"><source>Refused, number is not in the facts: {lines}</source></trans-unit>
+            <trans-unit id="js.template.karten"><source>Cards: several equally important items</source></trans-unit>
+            <trans-unit id="js.template.seite"><source>Colour area: news and dates</source></trans-unit>
+            <trans-unit id="js.template.zahl"><source>Big number: the first item is the message</source></trans-unit>
+            <trans-unit id="js.format.social"><source>Social media 1200 × 630</source></trans-unit>
+            <trans-unit id="js.format.banner"><source>Banner 1600 × 600</source></trans-unit>
+            <trans-unit id="js.format.quadrat"><source>Square 1080 × 1080</source></trans-unit>
+            <trans-unit id="js.noPhotos"><source>This e-mail contains no photos.</source></trans-unit>
+            <trans-unit id="js.photosLoading"><source>Reading photos …</source></trans-unit>
+            <trans-unit id="js.noPictureModel"><source>The picture model is not on the server yet: typo3 redaktionshelfer:model:install picture</source></trans-unit>
+            <trans-unit id="js.noPictureGpu"><source>No suitable graphics card for AI pictures (WebGPU with shader-f16). Please use the infographic.</source></trans-unit>
+            <trans-unit id="js.pickAiPrompt"><source>Please describe the picture first.</source></trans-unit>
+            <trans-unit id="js.drawing"><source>The AI picture is being created …</source></trans-unit>
+            <trans-unit id="js.aiDone"><source>AI picture finished. Please check it critically.</source></trans-unit>
+            <trans-unit id="js.aiCaption"><source>AI generated, shows no real place</source></trans-unit>
+            <trans-unit id="js.pickAlt"><source>Please write an alternative text.</source></trans-unit>
+            <trans-unit id="js.saved"><source>Saved: {file}. You can now choose it in a media field.</source></trans-unit>
+        </body>
+    </file>
+</xliff>

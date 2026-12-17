@@ -1,0 +1,24 @@
+# cat=basic//10; type=boolean; label=Active: show the button in the rich text editor
+enabled = 1
+# cat=basic//20; type=string; label=Folder of the models: empty = var/redaktionshelfer (not public, recommended). Absolute path possible
+modelPath =
+# cat=pictures//10; type=string; label=Folder for generated pictures, e.g. 1:/redaktionshelfer/
+imageFolder = 1:/redaktionshelfer/
+# cat=pictures//20; type=color; label=Colour of the infographics
+color = #1a568f
+# cat=pictures//30; type=boolean; label=Offer AI pictures (diffusion model). They can be badly wrong, editors see a warning
+aiPictures = 0
+# cat=mail//10; type=string; label=IMAP server (empty = no e-mail)
+imapHost =
+# cat=mail//20; type=int+; label=IMAP port
+imapPort = 993
+# cat=mail//30; type=options[ssl,starttls,none]; label=Encryption
+imapEncryption = ssl
+# cat=mail//40; type=string; label=User (usually the e-mail address)
+imapUser =
+# cat=mail//50; type=string; label=Password. Better: environment variable REDAKTIONSHELFER_IMAP_PASSWORD
+imapPassword =
+# cat=mail//60; type=string; label=IMAP folder
+imapFolder = INBOX
+# cat=mail//70; type=string; label=Allowed senders, separated by comma: name@example.com, @example.com. Empty = no e-mail is shown
+allowedSenders =

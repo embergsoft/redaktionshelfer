@@ -1,0 +1,36 @@
+{
+    "name": "embergsoft/redaktionshelfer",
+    "description": "Redaktionshelfer - writes texts and pictures from a prompt or an e-mail. The AI model runs in the browser of the editor, no cloud service, no API costs. Hergestellt im Sauerland - EMBERGSOFT.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "EMBERGSOFT"
+        }
+    ],
+    "keywords": [
+        "TYPO3",
+        "AI",
+        "CKEditor",
+        "text",
+        "editor",
+        "privacy",
+        "WebGPU"
+    ],
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-backend": "^14.3",
+        "typo3/cms-rte-ckeditor": "^14.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Embergsoft\\Redaktionshelfer\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "redaktionshelfer"
+        }
+    }
+}
