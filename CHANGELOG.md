@@ -1,3 +1,6 @@
+# 0.1.5
+- Maintenance release, no changes in the code.
+
 # 0.1.4
 - Text and picture are inserted together. If the record has a field for files (e.g. text with image, news), the picture is attached there. Otherwise an own image element is created after the text. Both only when the editor saves.
 - New text is no longer merged with the text that stands next to the cursor.
