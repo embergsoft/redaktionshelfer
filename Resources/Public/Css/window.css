@@ -23,3 +23,4 @@
 #rh-device { display: block; }
 .rh-numbers { margin: .4rem 0; font-weight: bold; }
 .rh-numbers-warn { padding: .5rem .8rem; border-left: 4px solid #c83c3c; background: light-dark(#fdeaea, #4a1f1f); }
+.rh-with { display: block; margin: .8rem 0 .4rem; }

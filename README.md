@@ -13,7 +13,9 @@ API key, no costs per text. The model files come from your own TYPO3 server.
    Numbers are compared with the facts afterwards (plain code, no AI).
    With an e-mail, the beginning of the subject (`Blog: …`, `News: …`) picks the type of text.
 3. The editor reads the text and inserts it. Nothing is published automatically.
-4. Optional picture, saved in the file list with an alternative text:
+4. Optional picture, saved in the file list with an alternative text and inserted together with the text:
+   attached to the file field of the record, or as an own image element after a plain text element.
+   Both are written only when the editor saves.
    - **Infographic** (recommended): drawn from the checked facts, three templates. Numbers that are
      not in the facts are refused.
    - **Photo from the e-mail**: location and camera data are removed.

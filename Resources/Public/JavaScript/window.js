@@ -12,9 +12,9 @@ const channel = new BroadcastChannel(`redaktionshelfer-${new URLSearchParams(loc
 const on = (id, event, fn) => $(id)?.addEventListener(event, fn);
 
 // ---------------------------------------------------------------- text model
-let worker, device, ready = false, busy = false, job = null;
+let worker, device, ready = false, busy = false, job = null, picture = null;
 const WRITE = ["facts-prompt", "facts-run", "write", "items-run", "ai-prompt-run"];
-const buttons = () => { for (const id of WRITE) if ($(id)) $(id).disabled = !ready || busy; $("stop").disabled = !busy; $("insert").disabled = busy || !$("text").value.trim(); };
+const buttons = () => { for (const id of WRITE) if ($(id)) $(id).disabled = !ready || busy; $("stop").disabled = !busy; for (const id of ["insert", "insert-all"]) $(id).disabled = busy || !($("text").value.trim() || (picture && $("with").checked)); $("insert").textContent = picture && $("with").checked ? L.insertAll : L.insertText; };
 // what the editor can do to get the graphics card (pages must not link to chrome:// addresses -> text to copy)
 function gpuHint(reason) {
   const box = document.createElement("div");
@@ -109,19 +109,24 @@ function checkNumbers() {
 }
 on("text", "input", () => { buttons(); checkNumbers(); });
 on("facts", "input", checkNumbers);
-on("insert", "click", () => channel.postMessage({ html: toHtml($("text").value) }));
+// text and the chosen picture; a picture that is not in the file list yet is saved first
+async function insert() {
+  let file = null;
+  if (picture && $("with").checked) { file = picture.saved || await savePicture(); if (!file) return; }
+  channel.postMessage({ html: $("text").value.trim() ? toHtml($("text").value) : "", picture: file && { uid: file.uid, name: file.name } });
+}
+on("insert", "click", insert); on("insert-all", "click", insert); on("with", "change", buttons);
 
 // ---------------------------------------------------------------- pictures
 // the checked facts; without facts the finished text (which the editor has read)
 const facts = () => $("facts").value.trim() || $("text").value.trim();
-let picture = null;
 const kind = () => document.querySelector("[name=rh-kind]:checked").value;
 const dataUrl = (blob) => new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
 async function choices(list) { // [{blob, caption, alt, name, kind}]
-  picture = null; $("save").hidden = true; $("saved").textContent = "";
+  picture = null; $("save").hidden = true; $("saved").textContent = ""; buttons();
   const nodes = await Promise.all(list.map(async (p) => {
     const b = Object.assign(document.createElement("button"), { type: "button" }), img = Object.assign(new Image(), { src: await dataUrl(p.blob), alt: p.alt }), text = document.createElement("span"); text.textContent = p.caption; b.append(img, text); b.setAttribute("aria-pressed", "false");
-    b.onclick = () => { picture = p; for (const x of $("pictures").children) x.setAttribute("aria-pressed", x === b); $("alt").value = p.alt; $("save").hidden = false; $("saved").textContent = ""; };
+    b.onclick = () => { picture = p; for (const x of $("pictures").children) x.setAttribute("aria-pressed", x === b); $("alt").value = p.alt; $("save").hidden = false; $("saved").textContent = p.saved ? label("saved", { file: p.saved.file }) : ""; buttons(); };
     return b;
   }));
   $("pictures").replaceChildren(...nodes);
@@ -165,12 +170,15 @@ on("ai-run", "click", () => {
     if (m.type === "image") { end(); state(L.aiDone); await choices([{ blob: m.blob, caption: L.aiCaption, alt: "", name: $("title").value || "bild", kind: "ai" }]); }
   };
 });
-on("save-run", "click", async () => {
-  if (!picture) return; if (!$("alt").value.trim()) { $("alt").focus(); return state(L.pickAlt, true); }
-  const body = new FormData(); body.set("picture", picture.blob, "picture"); body.set("alt", $("alt").value.trim()); body.set("name", picture.name); body.set("kind", picture.kind);
-  $("save-run").disabled = true;
-  try { const r = await fetch(cfg.urls.save, { method: "POST", body, credentials: "same-origin" }), j = await r.json(); if (!r.ok) throw new Error(j.error); $("saved").textContent = label("saved", { file: j.file }); }
-  catch (e) { state(label("error", { message: e.message }), true); }
-  $("save-run").disabled = false;
-});
+async function savePicture() {
+  if (!picture) return null; const p = picture, alt = $("alt").value.trim();
+  if (!alt) { $("alt").focus(); state(L.pickAlt, true); return null; }
+  const body = new FormData(); body.set("picture", p.blob, "picture"); body.set("alt", alt); body.set("name", p.name); body.set("kind", p.kind);
+  for (const id of ["save-run", "insert", "insert-all"]) $(id).disabled = true;
+  try { const r = await fetch(cfg.urls.save, { method: "POST", body, credentials: "same-origin" }), j = await r.json(); if (!r.ok) throw new Error(j.error); p.saved = j; p.alt = alt; $("saved").textContent = label("saved", { file: j.file }); return j; }
+  catch (e) { state(label("error", { message: e.message }), true); return null; }
+  finally { $("save-run").disabled = false; buttons(); }
+}
+on("save-run", "click", savePicture);
+on("alt", "input", () => { if (picture?.saved) { picture.saved = null; $("saved").textContent = ""; } }); // new alternative text = saved again
 buttons();

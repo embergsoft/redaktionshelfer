@@ -34,8 +34,31 @@ final readonly class AddEditorButton
         $configuration['toolbar'] = $toolbar;
         $configuration['redaktionshelfer'] = [
             'url' => (string)$this->uriBuilder->buildUriFromRoute('redaktionshelfer_window', ['pid' => (int)($data['effectivePid'] ?? 0)]),
-            'label' => $GLOBALS['LANG']->sL('LLL:EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf:button'),
+            'label' => $this->label('button'),
+            'record' => $this->record($data),
+            'labels' => [
+                'attached' => $this->label('picture.attached'),
+                'element' => $this->label('picture.element'),
+                'onlySaved' => $this->label('picture.onlySaved'),
+                'remove' => $this->label('picture.remove'),
+            ],
         ];
         $event->setConfiguration($configuration);
+    }
+
+    /** The record in the form: decides where a picture goes (ckeditor-button.js, CreatePictureElement). */
+    private function record(array $data): array
+    {
+        $parent = $data['databaseRow']['l18n_parent'] ?? 0;
+        return [
+            'table' => (string)($data['tableName'] ?? ''),
+            'uid' => (string)($data['databaseRow']['uid'] ?? ''),
+            'translated' => (int)(is_array($parent) ? reset($parent) : $parent) > 0,
+        ];
+    }
+
+    private function label(string $key): string
+    {
+        return $GLOBALS['LANG']->sL('LLL:EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf:' . $key);
     }
 }

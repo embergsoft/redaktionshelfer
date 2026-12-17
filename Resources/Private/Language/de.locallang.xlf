@@ -95,6 +95,14 @@
             <trans-unit id="js.aiCaption"><source>AI generated, shows no real place</source><target>KI-generiert, zeigt keinen echten Ort</target></trans-unit>
             <trans-unit id="js.pickAlt"><source>Please write an alternative text.</source><target>Bitte einen Alternativtext schreiben.</target></trans-unit>
             <trans-unit id="js.saved"><source>Saved: {file}. You can now choose it in a media field.</source><target>Gespeichert: {file}. Sie können es jetzt in einem Medienfeld auswählen.</target></trans-unit>
+            <trans-unit id="picture.attached"><source>Picture {file} is attached to this record. Please save.</source><target>Bild {file} ist an diesen Datensatz angehängt. Bitte speichern.</target></trans-unit>
+            <trans-unit id="picture.element"><source>When you save, the picture {file} is created as an own image element after this text.</source><target>Beim Speichern wird das Bild {file} als eigenes Bildelement nach diesem Text angelegt.</target></trans-unit>
+            <trans-unit id="picture.onlySaved"><source>The picture {file} is in the file list. It cannot be attached here automatically, please choose it in a media field.</source><target>Das Bild {file} liegt in der Dateiliste. Hier kann es nicht automatisch angehängt werden, bitte in einem Medienfeld auswählen.</target></trans-unit>
+            <trans-unit id="picture.remove"><source>Do not create</source><target>Nicht anlegen</target></trans-unit>
+            <trans-unit id="picture.with"><source>Insert this picture together with the text</source><target>Dieses Bild zusammen mit dem Text übernehmen</target></trans-unit>
+            <trans-unit id="insert.all"><source>Insert text and picture</source><target>Text und Bild übernehmen</target></trans-unit>
+            <trans-unit id="js.insertAll"><source>Insert text and picture</source><target>Text und Bild übernehmen</target></trans-unit>
+            <trans-unit id="js.insertText"><source>Insert into the editor</source><target>In den Editor übernehmen</target></trans-unit>
         </body>
     </file>
 </xliff>

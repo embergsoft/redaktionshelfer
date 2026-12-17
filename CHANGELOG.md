@@ -1,3 +1,7 @@
+# 0.1.4
+- Text and picture are inserted together. If the record has a field for files (e.g. text with image, news), the picture is attached there. Otherwise an own image element is created after the text. Both only when the editor saves.
+- New text is no longer merged with the text that stands next to the cursor.
+
 # 0.1.3
 - A prompt now works like an e-mail: the model lists the facts first, the editor checks them, then the text is written from this list.
 - Number check without AI: the window shows numbers of the text that are not in the facts, and numbers of the facts that are missing in the text.

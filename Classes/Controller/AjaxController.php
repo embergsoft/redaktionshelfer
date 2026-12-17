@@ -87,7 +87,7 @@ final readonly class AjaxController
         }
         try {
             $file = $this->pictures->save((string)$upload->getStream(), (string)($body['name'] ?? ''), $alt, ($body['kind'] ?? '') === 'ai');
-            return new JsonResponse(['file' => $file->getCombinedIdentifier()]);
+            return new JsonResponse(['file' => $file->getCombinedIdentifier(), 'uid' => $file->getUid(), 'name' => $file->getName()]);
         } catch (\Throwable $e) {
             $this->logger->error('Picture could not be saved', ['exception' => $e]);
             return new JsonResponse(['error' => $e->getMessage()], 500);

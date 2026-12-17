@@ -95,6 +95,14 @@
             <trans-unit id="js.aiCaption"><source>AI generated, shows no real place</source></trans-unit>
             <trans-unit id="js.pickAlt"><source>Please write an alternative text.</source></trans-unit>
             <trans-unit id="js.saved"><source>Saved: {file}. You can now choose it in a media field.</source></trans-unit>
+            <trans-unit id="picture.attached"><source>Picture {file} is attached to this record. Please save.</source></trans-unit>
+            <trans-unit id="picture.element"><source>When you save, the picture {file} is created as an own image element after this text.</source></trans-unit>
+            <trans-unit id="picture.onlySaved"><source>The picture {file} is in the file list. It cannot be attached here automatically, please choose it in a media field.</source></trans-unit>
+            <trans-unit id="picture.remove"><source>Do not create</source></trans-unit>
+            <trans-unit id="picture.with"><source>Insert this picture together with the text</source></trans-unit>
+            <trans-unit id="insert.all"><source>Insert text and picture</source></trans-unit>
+            <trans-unit id="js.insertAll"><source>Insert text and picture</source></trans-unit>
+            <trans-unit id="js.insertText"><source>Insert into the editor</source></trans-unit>
         </body>
     </file>
 </xliff>

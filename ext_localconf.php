@@ -10,3 +10,6 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['customPermOptions']['redaktionshelfer'] = [
         'mail' => ['LLL:EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf:permission.mail', 'redaktionshelfer', 'LLL:EXT:redaktionshelfer/Resources/Private/Language/locallang.xlf:permission.mail.description'],
     ],
 ];
+
+$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['redaktionshelfer']
+    = \Embergsoft\Redaktionshelfer\Hook\CreatePictureElement::class;
