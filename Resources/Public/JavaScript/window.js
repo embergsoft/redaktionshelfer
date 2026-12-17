@@ -14,6 +14,22 @@ const on = (id, event, fn) => $(id)?.addEventListener(event, fn);
 let worker, device, ready = false, busy = false, job = null;
 const WRITE = ["write-prompt", "facts-run", "write-mail", "items-run", "ai-prompt-run"];
 const buttons = () => { for (const id of WRITE) if ($(id)) $(id).disabled = !ready || busy; $("stop").disabled = !busy; $("insert").disabled = busy || !$("text").value.trim(); };
+// what the editor can do to get the graphics card (pages must not link to chrome:// addresses -> text to copy)
+function gpuHint(reason) {
+  const box = document.createElement("div");
+  if (!["noWebGpu", "noAdapter"].includes(reason)) return box;
+  box.className = "rh-hint";
+  const ua = navigator.userAgent;
+  const linuxChrome = /Linux/.test(ua) && !/Android/.test(ua) && /Chrome\//.test(ua);
+  box.textContent = !window.isSecureContext ? L["hint.https"] : linuxChrome ? L["hint.linuxFlags"] : L["hint.browser"];
+  if (window.isSecureContext && linuxChrome) for (const flag of ["enable-unsafe-webgpu", "enable-vulkan"]) {
+    const code = document.createElement("code");
+    code.textContent = `chrome://flags/#${flag}`;
+    box.append(code);
+  }
+  return box;
+}
+
 function start(dev = "auto", reason = "") {
   worker?.terminate(); ready = false; buttons();
   worker = new Worker(new URL("./text-worker.js" + version, import.meta.url), { type: "module" });
@@ -21,7 +37,8 @@ function start(dev = "auto", reason = "") {
   worker.onmessage = ({ data: m }) => {
     if (m.type === "hello") worker.postMessage({ type: "load", device: dev, reason, manifest: cfg.textModel, url: cfg.urls.model });
     if (m.type === "device") { device = m.device; $("device").hidden = false; $("device").className = `callout callout-${m.device === "gpu" ? "success" : "warning"}`;
-      $("device").textContent = m.device === "gpu" ? label("gpu", { name: m.name }) : label("cpu", { reason: L[`reason.${m.reason}`] || m.reason }); }
+      $("device").textContent = m.device === "gpu" ? label("gpu", { name: m.name }) : label("cpu", { reason: L[`reason.${m.reason}`] || m.reason });
+      if (m.device === "cpu") $("device").append(gpuHint(m.reason)); }
     if (m.type === "progress" && m.network) state(label("loading", { loaded: gb(m.loaded), total: gb(m.total) }));
     if (m.type === "starting") state(L.starting);
     if (m.type === "gpufailed") { console.warn("Redaktionshelfer GPU:", m.message); start("cpu", "gpuError"); } // new worker = memory is free again

@@ -51,6 +51,9 @@
             <trans-unit id="js.reason.noWebGpu"><source>the browser does not support WebGPU</source></trans-unit>
             <trans-unit id="js.reason.noAdapter"><source>no suitable graphics card found</source></trans-unit>
             <trans-unit id="js.reason.gpuError"><source>the graphics card reported an error (e.g. too little memory)</source></trans-unit>
+            <trans-unit id="js.hint.linuxFlags"><source>Switch on the graphics card in Chrome under Linux (once): open each of these two addresses, choose "Enabled", then restart Chrome with "Relaunch" (save your work first):</source></trans-unit>
+            <trans-unit id="js.hint.browser"><source>Please use a current Chrome or Edge. Under Settings &gt; System, hardware (graphics) acceleration has to be switched on.</source></trans-unit>
+            <trans-unit id="js.hint.https"><source>The graphics card can only be used when the TYPO3 backend is opened with HTTPS.</source></trans-unit>
             <trans-unit id="js.firstLoad"><source>The AI model has to be loaded into this browser once ({total} GB, from your own TYPO3 server). Your texts never leave this computer for an AI service.</source></trans-unit>
             <trans-unit id="js.loading"><source>Loading model: {loaded} of {total} GB. You can close the window, the download goes on next time.</source></trans-unit>
             <trans-unit id="js.starting"><source>Starting the model …</source></trans-unit>

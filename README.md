@@ -27,7 +27,8 @@ and then. Always check the facts.
 - 3.6 GB space on the server (5.5 GB during the installation), 0.9 GB more for AI pictures
 - Editors: current browser with WebGPU and a graphics card with about 3 GB free memory. Every browser
   loads 3.6 GB once. Without a suitable graphics card the CPU is used and the editor is told so, but
-  this is extremely slow. Chrome on Linux may need WebGPU to be switched on.
+  this is extremely slow. Chrome on Linux: set `chrome://flags/#enable-unsafe-webgpu`
+  and `chrome://flags/#enable-vulkan` to *Enabled* and restart it (the window shows this hint, too).
 
 ## Installation
 
