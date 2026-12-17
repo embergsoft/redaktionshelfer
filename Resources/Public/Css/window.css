@@ -21,3 +21,5 @@
 .rh-hint { margin-top: .6rem; }
 .rh-hint code { display: block; width: max-content; margin-top: .3rem; user-select: all; }
 #rh-device { display: block; }
+.rh-numbers { margin: .4rem 0; font-weight: bold; }
+.rh-numbers-warn { padding: .5rem .8rem; border-left: 4px solid #c83c3c; background: light-dark(#fdeaea, #4a1f1f); }

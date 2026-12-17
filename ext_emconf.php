@@ -7,7 +7,7 @@ $EM_CONF[$_EXTKEY] = [
     'author' => 'EMBERGSOFT',
     'author_company' => 'EMBERGSOFT',
     'state' => 'beta',
-    'version' => '0.1.2',
+    'version' => '0.1.3',
     'constraints' => [
         'depends' => ['php' => '8.2.0-8.5.99', 'typo3' => '14.3.0-14.99.99', 'rte_ckeditor' => '14.3.0-14.99.99'],
         'conflicts' => [],

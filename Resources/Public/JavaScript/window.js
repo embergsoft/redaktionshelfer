@@ -1,6 +1,7 @@
-import { parseSubject, freeMessages, factsMessages, textMessages, pictureMessages } from "@embergsoft/redaktionshelfer/prompts.js";
+import { parseSubject, promptFactsMessages, factsMessages, textMessages, ownType, languageHint, pictureMessages } from "@embergsoft/redaktionshelfer/prompts.js";
 import { TEMPLATES, FORMATS, itemsMessages, parseItems, render, toPng } from "@embergsoft/redaktionshelfer/infographic.js";
 import { toHtml } from "@embergsoft/redaktionshelfer/markdown.js";
+import { compareNumbers } from "@embergsoft/redaktionshelfer/numbers.js";
 
 const $ = (id) => document.getElementById(`rh-${id}`), cfg = JSON.parse(document.getElementById("rh").dataset.config), L = cfg.labels;
 const label = (key, values = {}) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, v), L[key] || key);
@@ -12,13 +13,13 @@ const on = (id, event, fn) => $(id)?.addEventListener(event, fn);
 
 // ---------------------------------------------------------------- text model
 let worker, device, ready = false, busy = false, job = null;
-const WRITE = ["write-prompt", "facts-run", "write-mail", "items-run", "ai-prompt-run"];
+const WRITE = ["facts-prompt", "facts-run", "write", "items-run", "ai-prompt-run"];
 const buttons = () => { for (const id of WRITE) if ($(id)) $(id).disabled = !ready || busy; $("stop").disabled = !busy; $("insert").disabled = busy || !$("text").value.trim(); };
 // what the editor can do to get the graphics card (pages must not link to chrome:// addresses -> text to copy)
 function gpuHint(reason) {
   const box = document.createElement("div");
-  if (!["noWebGpu", "noAdapter"].includes(reason)) return box;
   box.className = "rh-hint";
+  if (reason === "gpuError") { box.textContent = L["hint.gpuBusy"]; return box; }
   const ua = navigator.userAgent;
   const linuxChrome = /Linux/.test(ua) && !/Android/.test(ua) && /Chrome\//.test(ua);
   box.textContent = !window.isSecureContext ? L["hint.https"] : linuxChrome ? L["hint.linuxFlags"] : L["hint.browser"];
@@ -59,10 +60,11 @@ on("load", "click", () => { $("load-row").hidden = true; state(L.starting); navi
 on("stop", "click", () => worker?.postMessage({ type: "stop" }));
 
 // ---------------------------------------------------------------- prompt / e-mail -> text
-let mailsLoaded = false, mail = null, uid = 0;
+let mailsLoaded = false, mail = null, uid = 0, source = "prompt";
 document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll("[data-tab]").forEach((x) => { const a = x === b; x.classList.toggle("active", a); x.setAttribute("aria-selected", a); $(`${x.dataset.tab}-tab`).hidden = !a; });
-  if (b.dataset.tab === "mail" && $("mail") && !mailsLoaded) loadMails();
+  source = b.dataset.tab; $("type").options[0].textContent = source === "prompt" ? L.typePrompt : L.unknownType;
+  if (source === "mail" && $("mail") && !mailsLoaded) loadMails();
 }));
 const get = async (url) => { const r = await fetch(url, { credentials: "same-origin" }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`); return j; };
 const option = (value, text) => Object.assign(document.createElement("option"), { value, textContent: text });
@@ -73,25 +75,45 @@ async function loadMails() {
     $("mail").replaceChildren(option("", noSenders ? L.noSenders : mails.length ? L.pickMail : L.noMails), ...mails.map((m) => option(m.uid, `${m.subject || "–"} · ${m.from}${m.date ? " · " + new Date(m.date).toLocaleDateString() : ""}`)));
   } catch (e) { mailsLoaded = false; $("mail").replaceChildren(option("", L.mailError)); state(label("error", { message: e.message }), true); }
 }
-$("type")?.replaceChildren(option("", L.unknownType), ...cfg.types.map((t) => option(t.key, t.label)));
+$("type").replaceChildren(option("", L.typePrompt), ...cfg.types.map((t) => option(t.key, t.label)));
 on("mail", "change", async () => {
-  uid = +$("mail").value; mail = null; for (const id of ["body", "facts", "text", "items"]) $(id).value = ""; paint(); if (!uid) return;
+  uid = +$("mail").value; mail = null; for (const id of ["body", "facts", "text", "items"]) $(id).value = ""; checkNumbers(); paint(); if (!uid) return;
   try { mail = await get(`${cfg.urls.mail}&uid=${uid}`); } catch (e) { return state(label("error", { message: e.message }), true); }
-  const s = parseSubject(mail.subject, cfg.types); $("title").value = s.title; $("type").value = s.type; $("body").value = mail.text; showKind();
+  const s = parseSubject(mail.subject, cfg.types); $("title").value = s.title; autoTitle = ""; $("type").value = s.type; $("body").value = mail.text; showKind();
 });
-on("write-prompt", "click", () => $("prompt").value.trim() && run("text", freeMessages($("prompt").value.trim()), 0.6));
-on("facts-run", "click", () => $("body").value.trim() && run("facts", factsMessages($("title").value, $("body").value), 0));
-on("write-mail", "click", () => {
-  const type = cfg.types.find((t) => t.key === $("type").value);
-  if (!type) return state(L.pickType, true); if (!$("facts").value.trim()) return state(L.pickFacts, true);
-  run("text", textMessages(type.prompt, $("title").value, $("facts").value), 0.6);
+// facts first, from both sources: the editor checks them, then the text is written from the list
+on("facts-prompt", "click", async () => { if ($("prompt").value.trim() && await run("facts", promptFactsMessages($("prompt").value.trim()), 0)) checkNumbers(); });
+on("facts-run", "click", async () => { if ($("body").value.trim() && await run("facts", factsMessages($("title").value, $("body").value), 0)) checkNumbers(); });
+on("write", "click", async () => {
+  const type = cfg.types.find((t) => t.key === $("type").value), wish = source === "prompt" && $("prompt").value.trim();
+  if (!$("facts").value.trim()) return state(L.factsFirst, true); if (!type && !wish) return state(L.pickType, true);
+  $("numbers").hidden = true;
+  if (await run("text", textMessages(type ? type.prompt : ownType(wish), ownTitle(), $("facts").value + (type ? "" : languageHint(wish))), 0.3)) fillTitle();
+  checkNumbers();
 });
-on("text", "input", buttons);
+// topic = heading of the text, as long as the editor (or the subject of the mail) has not set it
+let autoTitle = "";
+const ownTitle = () => { const t = $("title").value.trim(); return t === autoTitle ? "" : t; };
+function fillTitle() {
+  if (ownTitle()) return;
+  const text = $("text").value.trim(), line = (text.match(/^#+\s+(.+)$/m)?.[1] || text.split("\n")[0]).replace(/[*_`]/g, "").trim();
+  autoTitle = line.length > 90 ? line.slice(0, 90).replace(/\s+\S*$/, "") + " …" : line; $("title").value = autoTitle; paint();
+}
+// only a hint: words can be wrong, too
+function checkNumbers() {
+  const text = $("text").value.trim(), list = $("facts").value.trim(), box = $("numbers"); box.hidden = !text || !list; if (box.hidden) return;
+  const { unknown, missing, count } = compareNumbers(text, list), lines = [];
+  if (unknown.length) lines.push(label("numbers.unknown", { list: unknown.join(", ") }));
+  if (missing.length) lines.push(label("numbers.missing", { list: missing.join(", ") }));
+  box.hidden = !lines.length && !count; box.className = `rh-numbers ${lines.length ? "rh-numbers-warn" : ""}`; box.textContent = lines.join(" ") || L["numbers.ok"];
+}
+on("text", "input", () => { buttons(); checkNumbers(); });
+on("facts", "input", checkNumbers);
 on("insert", "click", () => channel.postMessage({ html: toHtml($("text").value) }));
 
 // ---------------------------------------------------------------- pictures
-// facts of the mail; without a mail the finished text (which the editor has read)
-const facts = () => $("facts")?.value.trim() || $("text").value.trim();
+// the checked facts; without facts the finished text (which the editor has read)
+const facts = () => $("facts").value.trim() || $("text").value.trim();
 let picture = null;
 const kind = () => document.querySelector("[name=rh-kind]:checked").value;
 const dataUrl = (blob) => new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });

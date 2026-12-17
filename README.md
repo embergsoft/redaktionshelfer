@@ -9,8 +9,9 @@ API key, no costs per text. The model files come from your own TYPO3 server.
 ## What it does
 
 1. **Prompt** or **e-mail** (IMAP, read only, mails stay unread, only allowed senders).
-2. With an e-mail the model first lists the facts. The editor checks them, then the text is written.
-   The beginning of the subject (`Blog: …`, `News: …`) picks the type of text.
+2. The model first lists the facts. The editor checks them, then the text is written from this list only.
+   Numbers are compared with the facts afterwards (plain code, no AI).
+   With an e-mail, the beginning of the subject (`Blog: …`, `News: …`) picks the type of text.
 3. The editor reads the text and inserts it. Nothing is published automatically.
 4. Optional picture, saved in the file list with an alternative text:
    - **Infographic** (recommended): drawn from the checked facts, three templates. Numbers that are
@@ -27,8 +28,19 @@ and then. Always check the facts.
 - 3.6 GB space on the server (5.5 GB during the installation), 0.9 GB more for AI pictures
 - Editors: current browser with WebGPU and a graphics card with about 3 GB free memory. Every browser
   loads 3.6 GB once. Without a suitable graphics card the CPU is used and the editor is told so, but
-  this is extremely slow. Chrome on Linux: set `chrome://flags/#enable-unsafe-webgpu`
-  and `chrome://flags/#enable-vulkan` to *Enabled* and restart it (the window shows this hint, too).
+  this is extremely slow. Chrome on Linux has to be
+  switched on once, see below.
+
+### Chrome on Linux: switch on the graphics card
+
+On Windows and macOS, WebGPU normally works at once. On Linux, every editor does this once:
+
+1. Open `chrome://flags/#enable-unsafe-webgpu` and choose **Enabled**.
+2. Open `chrome://flags/#enable-vulkan` and choose **Enabled**.
+3. Save your work and restart Chrome with **Relaunch**.
+
+The window then shows "Graphics card is used". Chrome calls this feature experimental on Linux and it
+applies to all websites; if pictures are displayed wrongly, set both back to **Default**.
 
 ## Installation
 

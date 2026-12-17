@@ -15,13 +15,13 @@
             <trans-unit id="tab.mail"><source>From e-mail</source></trans-unit>
             <trans-unit id="prompt"><source>What should be written?</source></trans-unit>
             <trans-unit id="prompt.placeholder"><source>Topic, all important facts, length and style</source></trans-unit>
-            <trans-unit id="prompt.hint"><source>The model knows nothing about your topic. Name all facts that should appear.</source></trans-unit>
+            <trans-unit id="prompt.hint"><source>The model knows nothing about your topic. Name all facts that should appear. In the next step you check the list of facts.</source></trans-unit>
             <trans-unit id="write"><source>Write text</source></trans-unit>
             <trans-unit id="mail"><source>E-mail</source></trans-unit>
             <trans-unit id="mail.text"><source>Text of the e-mail</source></trans-unit>
             <trans-unit id="mail.missing"><source>No mailbox is configured (Settings &gt; Extension Configuration &gt; redaktionshelfer).</source></trans-unit>
             <trans-unit id="mail.denied"><source>You have no permission to read e-mails.</source></trans-unit>
-            <trans-unit id="type"><source>Type of text (from the subject)</source></trans-unit>
+            <trans-unit id="type"><source>Type of text</source></trans-unit>
             <trans-unit id="facts.run"><source>Extract facts</source></trans-unit>
             <trans-unit id="facts"><source>Facts</source></trans-unit>
             <trans-unit id="facts.hint"><source>Please check and correct: the model sometimes misunderstands sentences. Text and picture only use these facts.</source></trans-unit>
@@ -52,6 +52,7 @@
             <trans-unit id="js.reason.noAdapter"><source>no suitable graphics card found</source></trans-unit>
             <trans-unit id="js.reason.gpuError"><source>the graphics card reported an error (e.g. too little memory)</source></trans-unit>
             <trans-unit id="js.hint.linuxFlags"><source>Switch on the graphics card in Chrome under Linux (once): open each of these two addresses, choose "Enabled", then restart Chrome with "Relaunch" (save your work first):</source></trans-unit>
+            <trans-unit id="js.hint.gpuBusy"><source>Another browser tab or program is probably using the graphics card. Close other windows of the Redaktionshelfer and programs with 3D or video, then open this window again.</source></trans-unit>
             <trans-unit id="js.hint.browser"><source>Please use a current Chrome or Edge. Under Settings &gt; System, hardware (graphics) acceleration has to be switched on.</source></trans-unit>
             <trans-unit id="js.hint.https"><source>The graphics card can only be used when the TYPO3 backend is opened with HTTPS.</source></trans-unit>
             <trans-unit id="js.firstLoad"><source>The AI model has to be loaded into this browser once ({total} GB, from your own TYPO3 server). Your texts never leave this computer for an AI service.</source></trans-unit>
@@ -71,6 +72,11 @@
             <trans-unit id="js.pickMail"><source>Please choose an e-mail</source></trans-unit>
             <trans-unit id="js.unknownType"><source>Unknown type – please choose</source></trans-unit>
             <trans-unit id="js.pickType"><source>Please choose the type of text first.</source></trans-unit>
+            <trans-unit id="js.typePrompt"><source>As described in the prompt</source></trans-unit>
+            <trans-unit id="js.factsFirst"><source>Please click "Extract facts" first and check the list.</source></trans-unit>
+            <trans-unit id="js.numbers.unknown"><source>Not in the facts: {list}.</source></trans-unit>
+            <trans-unit id="js.numbers.missing"><source>In the facts, but missing in the text: {list}.</source></trans-unit>
+            <trans-unit id="js.numbers.ok"><source>All numbers of the text are in the facts.</source></trans-unit>
             <trans-unit id="js.pickFacts"><source>Facts or a text are needed first.</source></trans-unit>
             <trans-unit id="js.refused"><source>Refused, number is not in the facts: {lines}</source></trans-unit>
             <trans-unit id="js.template.karten"><source>Cards: several equally important items</source></trans-unit>

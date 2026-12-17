@@ -15,13 +15,13 @@
             <trans-unit id="tab.mail"><source>From e-mail</source><target>Aus E-Mail</target></trans-unit>
             <trans-unit id="prompt"><source>What should be written?</source><target>Was soll geschrieben werden?</target></trans-unit>
             <trans-unit id="prompt.placeholder"><source>Topic, all important facts, length and style</source><target>Thema, alle wichtigen Fakten, Länge und Stil</target></trans-unit>
-            <trans-unit id="prompt.hint"><source>The model knows nothing about your topic. Name all facts that should appear.</source><target>Das Modell weiß nichts über Ihr Thema. Nennen Sie alle Fakten, die vorkommen sollen.</target></trans-unit>
+            <trans-unit id="prompt.hint"><source>The model knows nothing about your topic. Name all facts that should appear. In the next step you check the list of facts.</source><target>Das Modell weiß nichts über Ihr Thema. Nennen Sie alle Fakten, die vorkommen sollen. Im nächsten Schritt prüfen Sie die Faktenliste.</target></trans-unit>
             <trans-unit id="write"><source>Write text</source><target>Text schreiben</target></trans-unit>
             <trans-unit id="mail"><source>E-mail</source><target>E-Mail</target></trans-unit>
             <trans-unit id="mail.text"><source>Text of the e-mail</source><target>Text der E-Mail</target></trans-unit>
             <trans-unit id="mail.missing"><source>No mailbox is configured (Settings &gt; Extension Configuration &gt; redaktionshelfer).</source><target>Es ist kein Postfach eingerichtet (Einstellungen &gt; Extension Configuration &gt; redaktionshelfer).</target></trans-unit>
             <trans-unit id="mail.denied"><source>You have no permission to read e-mails.</source><target>Sie haben keine Berechtigung, E-Mails zu lesen.</target></trans-unit>
-            <trans-unit id="type"><source>Type of text (from the subject)</source><target>Textart (aus dem Betreff)</target></trans-unit>
+            <trans-unit id="type"><source>Type of text</source><target>Textart</target></trans-unit>
             <trans-unit id="facts.run"><source>Extract facts</source><target>Fakten herausschreiben</target></trans-unit>
             <trans-unit id="facts"><source>Facts</source><target>Fakten</target></trans-unit>
             <trans-unit id="facts.hint"><source>Please check and correct: the model sometimes misunderstands sentences. Text and picture only use these facts.</source><target>Bitte prüfen und korrigieren: Das Modell versteht Sätze manchmal falsch. Text und Bild benutzen nur diese Fakten.</target></trans-unit>
@@ -52,6 +52,7 @@
             <trans-unit id="js.reason.noAdapter"><source>no suitable graphics card found</source><target>keine geeignete Grafikkarte gefunden</target></trans-unit>
             <trans-unit id="js.reason.gpuError"><source>the graphics card reported an error (e.g. too little memory)</source><target>die Grafikkarte hat einen Fehler gemeldet (z. B. zu wenig Speicher)</target></trans-unit>
             <trans-unit id="js.hint.linuxFlags"><source>Switch on the graphics card in Chrome under Linux (once): open each of these two addresses, choose "Enabled", then restart Chrome with "Relaunch" (save your work first):</source><target>Grafikkarte in Chrome unter Linux einschalten (einmalig): diese zwei Adressen öffnen, jeweils „Enabled“ wählen, danach Chrome mit „Relaunch“ neu starten (vorher Arbeit speichern):</target></trans-unit>
+            <trans-unit id="js.hint.gpuBusy"><source>Another browser tab or program is probably using the graphics card. Close other windows of the Redaktionshelfer and programs with 3D or video, then open this window again.</source><target>Vermutlich nutzt ein anderer Browser-Tab oder ein Programm die Grafikkarte. Andere Fenster des Redaktionshelfers und Programme mit 3D oder Video schließen, dann dieses Fenster neu öffnen.</target></trans-unit>
             <trans-unit id="js.hint.browser"><source>Please use a current Chrome or Edge. Under Settings &gt; System, hardware (graphics) acceleration has to be switched on.</source><target>Bitte ein aktuelles Chrome oder Edge verwenden. Unter Einstellungen &gt; System muss die Hardware- bzw. Grafikbeschleunigung eingeschaltet sein.</target></trans-unit>
             <trans-unit id="js.hint.https"><source>The graphics card can only be used when the TYPO3 backend is opened with HTTPS.</source><target>Die Grafikkarte kann nur verwendet werden, wenn das TYPO3-Backend über HTTPS geöffnet ist.</target></trans-unit>
             <trans-unit id="js.firstLoad"><source>The AI model has to be loaded into this browser once ({total} GB, from your own TYPO3 server). Your texts never leave this computer for an AI service.</source><target>Das KI-Modell muss einmal in diesen Browser geladen werden ({total} GB, von Ihrem eigenen TYPO3-Server). Ihre Texte gehen an keinen KI-Dienst.</target></trans-unit>
@@ -71,6 +72,11 @@
             <trans-unit id="js.pickMail"><source>Please choose an e-mail</source><target>Bitte E-Mail wählen</target></trans-unit>
             <trans-unit id="js.unknownType"><source>Unknown type – please choose</source><target>Textart unbekannt – bitte wählen</target></trans-unit>
             <trans-unit id="js.pickType"><source>Please choose the type of text first.</source><target>Bitte zuerst die Textart wählen.</target></trans-unit>
+            <trans-unit id="js.typePrompt"><source>As described in the prompt</source><target>Wie im Prompt beschrieben</target></trans-unit>
+            <trans-unit id="js.factsFirst"><source>Please click "Extract facts" first and check the list.</source><target>Bitte zuerst „Fakten herausschreiben“ anklicken und die Liste prüfen.</target></trans-unit>
+            <trans-unit id="js.numbers.unknown"><source>Not in the facts: {list}.</source><target>Steht nicht in den Fakten: {list}.</target></trans-unit>
+            <trans-unit id="js.numbers.missing"><source>In the facts, but missing in the text: {list}.</source><target>Steht in den Fakten, fehlt aber im Text: {list}.</target></trans-unit>
+            <trans-unit id="js.numbers.ok"><source>All numbers of the text are in the facts.</source><target>Alle Zahlen im Text stehen in den Fakten.</target></trans-unit>
             <trans-unit id="js.pickFacts"><source>Facts or a text are needed first.</source><target>Es fehlen noch Fakten oder ein Text.</target></trans-unit>
             <trans-unit id="js.refused"><source>Refused, number is not in the facts: {lines}</source><target>Abgelehnt, Zahl steht nicht in den Fakten: {lines}</target></trans-unit>
             <trans-unit id="js.template.karten"><source>Cards: several equally important items</source><target>Karten: mehrere gleich wichtige Angaben</target></trans-unit>

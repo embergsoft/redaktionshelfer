@@ -18,26 +18,26 @@
                 <label class="form-label" for="rh-prompt"><f:translate key="{l}prompt" /></label>
                 <textarea class="form-control" id="rh-prompt" rows="12" placeholder="{f:translate(key: '{l}prompt.placeholder')}"></textarea>
                 <p class="form-text"><f:translate key="{l}prompt.hint" /></p>
-                <button type="button" class="btn btn-primary" id="rh-write-prompt" disabled><f:translate key="{l}write" /></button>
+                <button type="button" class="btn btn-primary" id="rh-facts-prompt" disabled><f:translate key="{l}facts.run" /></button>
             </div>
             <div id="rh-mail-tab" role="tabpanel" hidden>
                 <f:if condition="{mail}">
                     <f:then>
                         <label class="form-label" for="rh-mail"><f:translate key="{l}mail" /></label>
                         <select class="form-select" id="rh-mail"></select>
-                        <label class="form-label" for="rh-type"><f:translate key="{l}type" /></label>
-                        <select class="form-select" id="rh-type"></select>
                         <label class="form-label" for="rh-body"><f:translate key="{l}mail.text" /></label>
                         <textarea class="form-control" id="rh-body" rows="10"></textarea>
                         <button type="button" class="btn btn-primary" id="rh-facts-run" disabled><f:translate key="{l}facts.run" /></button>
-                        <label class="form-label" for="rh-facts"><f:translate key="{l}facts" /></label>
-                        <textarea class="form-control" id="rh-facts" rows="10"></textarea>
-                        <p class="form-text"><f:translate key="{l}facts.hint" /></p>
-                        <button type="button" class="btn btn-primary" id="rh-write-mail" disabled><f:translate key="{l}write" /></button>
                     </f:then>
                     <f:else><p class="callout callout-info"><f:translate key="{l}{f:if(condition: mailConfigured, then: 'mail.denied', else: 'mail.missing')}" /></p></f:else>
                 </f:if>
             </div>
+            <label class="form-label" for="rh-facts"><f:translate key="{l}facts" /></label>
+            <textarea class="form-control" id="rh-facts" rows="10"></textarea>
+            <p class="form-text"><f:translate key="{l}facts.hint" /></p>
+            <label class="form-label" for="rh-type"><f:translate key="{l}type" /></label>
+            <select class="form-select" id="rh-type"></select>
+            <button type="button" class="btn btn-primary" id="rh-write" disabled><f:translate key="{l}write" /></button>
         </section>
         <section>
             <h2><f:translate key="{l}result" /></h2>
@@ -45,6 +45,7 @@
             <input class="form-control" id="rh-title">
             <label class="form-label" for="rh-text"><f:translate key="{l}text" /></label>
             <textarea class="form-control" id="rh-text" rows="20"></textarea>
+            <p class="rh-numbers" id="rh-numbers" role="status" hidden></p>
             <p class="form-text"><f:translate key="{l}text.hint" /></p>
             <button type="button" class="btn btn-success" id="rh-insert" disabled><f:translate key="{l}insert" /></button>
             <button type="button" class="btn btn-default" id="rh-stop" disabled><f:translate key="{l}stop" /></button>
